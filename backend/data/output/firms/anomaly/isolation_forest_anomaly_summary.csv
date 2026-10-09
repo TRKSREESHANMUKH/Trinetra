@@ -1,0 +1,2 @@
+model_config_version,configuration_fingerprint,current_coordinates,known_coordinates,new_locations,anomalies,normal,anomaly_rate_all,anomaly_rate_known,mean_ml_anomaly_score,median_ml_anomaly_score,max_ml_anomaly_score
+isolation_forest_v1,a34a9a4fbd1da95d960a0e581cf6f64aabb32cf5dddb2bb450177de699e3793f,162,25,137,25,0,0.15432098765432098,1.0,0.24231203447861138,0.2305657462038183,0.31115939722461083

@@ -1,0 +1,2 @@
+latest_timestamp,baseline_start,baseline_end,baseline_days,current_start,current_end,current_hours,baseline_raw_rows,current_raw_rows,baseline_daily_rows,current_24h_rows,baseline_coordinates,current_coordinates,temporal_overlap
+2026-09-09 18:53:00,2026-08-09,2026-09-07,30,2026-09-08 18:53:00,2026-09-09 18:53:00,24,3001,164,83190,162,2773,162,False

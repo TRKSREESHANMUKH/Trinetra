@@ -1,0 +1,2 @@
+total_coordinates,robust_anomalies,ml_anomalies,both_robust_and_ml,robust_only,ml_only,final_anomalies,normal,new_locations,high,medium,low,final_anomaly_rate,known_coordinate_anomaly_rate
+162,25,25,25,0,0,25,0,137,3,22,0,0.15432098765432098,1.0

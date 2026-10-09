@@ -1,0 +1,2 @@
+total_anomalies,high_anomalies,medium_anomalies,low_anomalies,matched_anomalies,unmatched_anomalies,industry_match_rate,industry_match_radius_m
+25,3,22,0,1,24,0.04,500

@@ -1,0 +1,2 @@
+backtest_windows,mean_anomaly_rate,median_anomaly_rate,mean_anomalies_per_window,mean_new_locations_per_window,total_anomalies,total_high,total_medium,total_low,max_observed_score,mean_window_max_score,anomaly_threshold,high_threshold,medium_threshold
+3,0.07837980657343228,0.10174418604651163,23.0,289.3333333333333,69,4,65,0,5.386146576362128,5.212627315161519,3.0,5.0,3.0

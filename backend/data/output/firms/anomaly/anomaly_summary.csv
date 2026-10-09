@@ -1,0 +1,2 @@
+total_current_coordinates,anomaly_count,normal_count,new_location_count,high_severity_count,medium_severity_count,low_severity_count,anomaly_rate,max_anomaly_score,mean_anomaly_score,top_anomaly_feature,anomaly_threshold,medium_threshold,high_threshold
+162,25,0,137,3,22,0,0.154321,5.3861,0.6881,fire_count,3.0,3.0,5.0

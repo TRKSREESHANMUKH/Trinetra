@@ -1,0 +1,27 @@
+metric,value
+total_fused_rows,475.0
+unique_coordinates,475.0
+landcover_available,161.0
+outside_india,313.0
+worldcover_nodata,1.0
+lookup_errors,0.0
+coverage_percent,33.8947
+exact_lookups,160.0
+edge_resolved,1.0
+
+LANDCOVER_STATUS_DISTRIBUTION
+landcover_status,coordinate_count
+OUTSIDE_INDIA,313
+AVAILABLE,161
+WORLDcover_NODATA,1
+
+LANDCOVER_CLASS_DISTRIBUTION
+landcover_class_name,coordinate_count
+NONE,314
+Cropland,51
+Built-up,31
+Bare / sparse vegetation,31
+Tree cover,25
+Grassland,11
+Shrubland,10
+Permanent water bodies,2

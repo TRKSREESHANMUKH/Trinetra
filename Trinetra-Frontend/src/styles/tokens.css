@@ -1,0 +1,17 @@
+:root {
+  /* TRINETRA surfaces */
+  --color-background: #0b0f14;
+  --color-surface: #121821;
+  --color-elevated: #18212c;
+  --color-border: #26313d;
+
+  /* TRINETRA text */
+  --color-text-primary: #f3f6f8;
+  --color-text-secondary: #9aa7b4;
+
+  /* Risk */
+  --color-risk-low: #22c55e;
+  --color-risk-moderate: #eab308;
+  --color-risk-high: #f97316;
+  --color-risk-critical: #ef4444;
+}

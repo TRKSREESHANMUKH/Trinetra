@@ -1,0 +1,3 @@
+coordinate_id,latitude,longitude,final_severity,combined_score,anomaly_reason,facility_id,facility_code,facility_name,facility_level,facility_latitude,facility_longitude,distance_m,match_rank,match_radius_m
+15.186_76.659,15.186,76.659,MEDIUM,4.3746,ROBUST_AND_ML,310,TP-CHETNA-53059470D270,TORANGALLU TPS(SBU-I),PLANT,15.186771,76.6621387,347.90,1,375
+15.186_76.659,15.186,76.659,MEDIUM,4.3746,ROBUST_AND_ML,311,TP-CHETNA-7E356E223BE4,TORANGALLU TPS(SBU-II),PLANT,15.186771,76.6621387,347.90,2,375

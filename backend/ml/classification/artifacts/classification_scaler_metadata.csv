@@ -1,0 +1,2 @@
+scaler_version,dataset_path,dataset_sha256,dataset_rows_loaded,training_rows,testing_rows,test_size,random_state,features,target,scaler_type
+standard_scaler_recreated_v1,C:\industrial_thermal_etl\logs\firms_snapshots\historical\viirs-jpss1_2024_India_4dc6c62485066902.csv,4dc6c62485066902ee614d8f3fc63278f5259d37ba71050efb54e15ae2012cb8,578062,462449,115613,0.2,42,latitude|longitude|bright_ti4|frp,type,StandardScaler
