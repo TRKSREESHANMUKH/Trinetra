@@ -1,12 +1,37 @@
 # Trinetra
 
-Trinetra is a Smart India Hackathon 2026 prototype for monitoring industrial thermal anomalies. It combines satellite thermal detections with facility and land-cover context, then presents events and alerts through a map and dashboard.
+Trinetra is an AI-assisted geospatial prototype for monitoring industrial fires and persistent thermal sources in India. It combines satellite hotspot detections with historical observations, industrial facility records, and land cover, then displays classified events and prioritized alerts on an interactive map.
 
-## Run the demo
+**Smart India Hackathon 2026 · Problem Statement 26162 · National Technical Research Organisation (NTRO)**
 
-The API reads a bundled snapshot of the pipeline output. PostgreSQL, a NASA FIRMS key, and the training artifacts are needed only when running the relevant pipeline stages.
+## Problem
 
-Start the API from the repository root with Python 3.11:
+A satellite hotspot shows where unusual heat was observed. Identifying its source requires more context. A detection could be an industrial fire, routine heat from an industrial process, agricultural burning, or a wildfire. The challenge calls for both **classification of industrial and other thermal events** and **GIS-based storage and map visualization**.
+
+Trinetra uses PostgreSQL/PostGIS for geospatial processing and facility matching. Its classification pipeline combines model predictions with spatial and historical evidence. A FastAPI service exposes the resulting snapshot to a React and MapLibre dashboard for exploring events, alerts, and the evidence behind a classification.
+
+## How it works
+
+| Stage | Implementation |
+| --- | --- |
+| Prepare observations | Ingest NASA FIRMS VIIRS data, validate coordinates, normalize observation times, and remove duplicate records. Prepare historical baselines and a recent observation window. |
+| Identify unusual activity | Compare recent observations with historical behavior using baseline-based scoring and Isolation Forest. |
+| Classify candidate sources | Run XGBoost, LightGBM, and Random Forest inference to estimate the type of thermal source. |
+| Add spatial context | Use PostGIS to associate anomalies with nearby industrial facilities. Add ESA WorldCover land-cover context and retain evidence such as the nearest facility distance and candidate count. |
+| Publish the results | Fuse the evidence, apply classification rules, and export the event dataset. FastAPI serves the snapshot to the dashboard, which shows map overlays, alert priorities, and event details. |
+
+Facility proximity is evidence of a possible association. Confirming the source of an event requires additional evidence. INSAT-3D/3DR follow-up monitoring is part of the broader project design. The runnable demo uses the checked-in FIRMS-based snapshot with WorldCover enrichment.
+
+## Run the demo locally
+
+The demo reads bundled data and can run without a PostgreSQL instance, a NASA FIRMS key, or the training artifacts. To download the source without fetching Large File Storage artifacts for this demo, run:
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch repository-cleanup https://github.com/TRKSREESHANMUKH/Trinetra.git
+cd Trinetra
+```
+
+**1. Start the API** from the repository root with Python 3.11.
 
 ```sh
 python3.11 -m venv .venv
@@ -15,9 +40,9 @@ python -m pip install -r thermal/requirements-api.txt
 python -m uvicorn thermal.api.main:app --port 8000
 ```
 
-Open [API docs](http://localhost:8000/docs), or run `python thermal/api/check_contract.py` in another terminal to check the dashboard endpoints.
+Open the [interactive API docs](http://localhost:8000/docs) or run `python thermal/api/check_contract.py` in another terminal to check the health, map, dashboard, and alerts endpoints.
 
-Start the dashboard in a separate terminal with Node.js 22.12 or newer:
+**2. Start the dashboard** in a separate terminal with Node.js 22.12 or newer.
 
 ```sh
 cd dashboard
@@ -25,20 +50,20 @@ npm ci
 npm run dev
 ```
 
-Vite prints the local dashboard URL. The dashboard uses `http://localhost:8000` by default. Set `VITE_API_URL` in `dashboard/.env.local` to use a different API.
+Open the URL printed by Vite. The dashboard connects to `http://localhost:8000` by default. Set `VITE_API_URL` in `dashboard/.env.local` if the API runs elsewhere. Run `npm run build` for a production build or `npm run lint` to check the source.
 
-For the ETL, PostGIS matching, and fusion behind one dashboard event, see [the pipeline walkthrough](thermal/pipeline/README.md).
-
-## Repository layout
+## Repository map
 
 | Path | Contents |
 | --- | --- |
-| `dashboard/` | React dashboard and MapLibre map |
-| `thermal/api/` | FastAPI app, route modules, and the file-backed data repository |
-| `thermal/pipeline/` | Ingestion, transformation, PostGIS loading, facility matching, and validation |
-| `thermal/ml/` | Anomaly detection, source classification, and result fusion |
-| `thermal/data/` | Input snapshots, intermediate results, and dashboard data |
+| [`dashboard/`](dashboard/) | React application, interactive map, alerts, and event details |
+| [`thermal/api/`](thermal/api/) | FastAPI application, routes, and snapshot loading |
+| [`thermal/pipeline/`](thermal/pipeline/) | Ingestion, transformation, loading, facility matching, and validation |
+| [`thermal/ml/`](thermal/ml/) | Anomaly detection, source classification, fusion, and enrichment |
+| [`thermal/data/`](thermal/data/) | Bundled inputs, intermediate results, and dashboard data |
 
-The pipeline combines the thermal observations with facility and land-cover context and writes the fused CSV. The API reads that snapshot, along with the bundled FIRMS observations and baseline data, and serves the dashboard over HTTP.
+The [pipeline walkthrough](thermal/pipeline/README.md) traces one event from the source data to the dashboard and explains the ETL, data fusion, and PostGIS work.
 
-The refresh entry point is `python thermal/pipeline/refresh.py`. Running the full refresh separately from the demo requires access to the upstream data, a NASA FIRMS key, the PostGIS setup expected by the pipeline, and the Git LFS model artifacts. Some older ingest and loading scripts have machine-specific source paths.
+## Refreshing the snapshot
+
+The orchestration entry point is `python thermal/pipeline/refresh.py`. A full refresh requires the upstream data, a NASA FIRMS key, the PostGIS database and layers expected by the pipeline, and the relevant model artifacts. Some older ingest and loading scripts also require local source paths to be configured.
