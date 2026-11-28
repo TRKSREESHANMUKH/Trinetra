@@ -27,6 +27,8 @@ npm run dev
 
 Vite prints the local dashboard URL. The dashboard uses `http://localhost:8000` by default. Set `VITE_API_URL` in `dashboard/.env.local` to use a different API.
 
+For the ETL, PostGIS matching, and fusion behind one dashboard event, see [the pipeline walkthrough](thermal/pipeline/README.md).
+
 ## Repository layout
 
 | Path | Contents |
