@@ -1,11 +1,11 @@
-import { Button } from "./components/common/Button";
-import { Card } from "./components/common/Card";
-import { Badge } from "./components/common/Badge";
-import { RiskBadge } from "./components/common/RiskBadge";
-import { StatusBadge } from "./components/common/StatusBadge";
-import { Input } from "./components/common/Input";
+import { Button } from "./Button";
+import { Card } from "./Card";
+import { Badge } from "./Badge";
+import { RiskBadge } from "./RiskBadge";
+import { StatusBadge } from "./StatusBadge";
+import { Input } from "./Input";
 
-function App() {
+export function ComponentShowcase() {
   return (
     <main className="min-h-screen bg-[#0b0f14] p-8 text-[#f3f6f8]">
       <div className="mx-auto max-w-4xl space-y-6">
@@ -83,5 +83,3 @@ function App() {
     </main>
   );
 }
-
-export default App;

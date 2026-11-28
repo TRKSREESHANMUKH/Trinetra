@@ -16,7 +16,7 @@ dist-ssr/
 
 # Logs
 *.log
-backend/logs/
+thermal/logs/
 
 # Operating system and editor files
 .DS_Store

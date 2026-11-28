@@ -44,7 +44,7 @@ import pandas as pd
 # PROJECT PATH
 # =====================================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 # =====================================================================
@@ -115,6 +115,7 @@ ISOLATION_FOREST_METADATA = (
 
 INGEST_SCRIPT = (
     PROJECT_ROOT
+    / "pipeline"
     / "ingest"
     / "firms"
     / "30day_anomaly_history_ingest.py"
@@ -122,6 +123,7 @@ INGEST_SCRIPT = (
 
 PREPROCESS_SCRIPT = (
     PROJECT_ROOT
+    / "pipeline"
     / "transform"
     / "firms"
     / "30day_anomaly_preprocess.py"
@@ -161,12 +163,14 @@ COMBINE_SCRIPT = (
 
 MATCH_SCRIPT = (
     PROJECT_ROOT
+    / "pipeline"
     / "match"
     / "01_match_anomalies_to_industries.py"
 )
 
 REPORT_SCRIPT = (
     PROJECT_ROOT
+    / "pipeline"
     / "run"
     / "40_build_firms_anomaly_report.py"
 )

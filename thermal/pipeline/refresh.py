@@ -32,6 +32,7 @@ RUN_LOG = (
 
 ANOMALY_RUNNER = (
     PROJECT_ROOT
+    / "pipeline"
     / "run"
     / "41_run_firms_anomaly_pipeline.py"
 )

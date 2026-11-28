@@ -49,7 +49,7 @@ from psycopg2.extras import execute_values
 # PATHS
 # =====================================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 ANOMALY_INPUT = (
     PROJECT_ROOT
