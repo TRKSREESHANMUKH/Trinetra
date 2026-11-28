@@ -1,30 +1,18 @@
 # Trinetra
 
-Trinetra is an AI-assisted geospatial prototype for monitoring industrial fires and persistent thermal sources in India. It combines satellite hotspot detections with historical observations, industrial facility records, and land cover, then displays classified events and prioritized alerts on an interactive map.
+Trinetra maps satellite-detected hotspots across India and helps identify which ones may be linked to industrial activity. The dashboard shows the estimated source, nearby facilities, and the evidence behind each alert.
 
-**Smart India Hackathon 2026 · Problem Statement 26162 · National Technical Research Organisation (NTRO)**
+Built for **Smart India Hackathon 2026**, problem statement **26162** from the National Technical Research Organisation (NTRO). The challenge asked for a way to distinguish industrial fires and persistent heat sources from other detections and display the results on a GIS map.
 
-## Problem
+## From hotspot to map
 
-A satellite hotspot shows where unusual heat was observed. Identifying its source requires more context. A detection could be an industrial fire, routine heat from an industrial process, agricultural burning, or a wildfire. The challenge calls for both **classification of industrial and other thermal events** and **GIS-based storage and map visualization**.
+NASA FIRMS provides the starting point: a location where a satellite detected heat. We clean and deduplicate those observations, then compare recent activity with historical baselines. A classifier estimates the type of source. PostGIS finds nearby industrial facilities, and ESA WorldCover adds context about the surrounding land. The pipeline combines those results into a CSV that FastAPI serves to the React and MapLibre dashboard.
 
-Trinetra uses PostgreSQL/PostGIS for geospatial processing and facility matching. Its classification pipeline combines model predictions with spatial and historical evidence. A FastAPI service exposes the resulting snapshot to a React and MapLibre dashboard for exploring events, alerts, and the evidence behind a classification.
-
-## How it works
-
-| Stage | Implementation |
-| --- | --- |
-| Prepare observations | Ingest NASA FIRMS VIIRS data, validate coordinates, normalize observation times, and remove duplicate records. Prepare historical baselines and a recent observation window. |
-| Identify unusual activity | Compare recent observations with historical behavior using baseline-based scoring and Isolation Forest. |
-| Classify candidate sources | Run XGBoost, LightGBM, and Random Forest inference to estimate the type of thermal source. |
-| Add spatial context | Use PostGIS to associate anomalies with nearby industrial facilities. Add ESA WorldCover land-cover context and retain evidence such as the nearest facility distance and candidate count. |
-| Publish the results | Fuse the evidence, apply classification rules, and export the event dataset. FastAPI serves the snapshot to the dashboard, which shows map overlays, alert priorities, and event details. |
-
-Facility proximity is evidence of a possible association. Confirming the source of an event requires additional evidence. INSAT-3D/3DR follow-up monitoring is part of the broader project design. The runnable demo uses the checked-in FIRMS-based snapshot with WorldCover enrichment.
+One event in the bundled data had two facilities within the 375 m search radius. The nearest was 347.9 m away. The map can flag the event as potentially industrial and show the distance, while confirming the source would require more evidence. The [pipeline walkthrough](thermal/pipeline/README.md) follows that event through the ETL, PostGIS matching, and fusion code.
 
 ## Run the demo locally
 
-The demo reads bundled data and can run without a PostgreSQL instance, a NASA FIRMS key, or the training artifacts. To download the source without fetching Large File Storage artifacts for this demo, run:
+The demo uses a bundled FIRMS and WorldCover snapshot. It runs without a PostgreSQL instance, a NASA FIRMS key, or model files. This clone command skips downloading Git LFS model artifacts when Git LFS is installed.
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone --branch repository-cleanup https://github.com/TRKSREESHANMUKH/Trinetra.git
@@ -62,8 +50,8 @@ Open the URL printed by Vite. The dashboard connects to `http://localhost:8000` 
 | [`thermal/ml/`](thermal/ml/) | Anomaly detection, source classification, fusion, and enrichment |
 | [`thermal/data/`](thermal/data/) | Bundled inputs, intermediate results, and dashboard data |
 
-The [pipeline walkthrough](thermal/pipeline/README.md) traces one event from the source data to the dashboard and explains the ETL, data fusion, and PostGIS work.
-
 ## Refreshing the snapshot
 
 The orchestration entry point is `python thermal/pipeline/refresh.py`. A full refresh requires the upstream data, a NASA FIRMS key, the PostGIS database and layers expected by the pipeline, and the relevant model artifacts. Some older ingest and loading scripts also require local source paths to be configured.
+
+INSAT-3D/3DR follow-up monitoring is part of the broader project design. The local demo covers the FIRMS and WorldCover workflow.
