@@ -15,7 +15,7 @@ One event in the bundled data had two facilities within the 375 m search radius.
 The demo uses a bundled FIRMS and WorldCover snapshot. It runs without a PostgreSQL instance, a NASA FIRMS key, or model files. This clone command skips downloading Git LFS model artifacts when Git LFS is installed.
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone --branch repository-cleanup https://github.com/TRKSREESHANMUKH/Trinetra.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/TRKSREESHANMUKH/Trinetra.git
 cd Trinetra
 ```
 
